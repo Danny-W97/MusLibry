@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Your publishers</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+</head>
+<body>
+    <!-- Nawigacja -->
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Muslibry</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li><a th:href="@{'/songs'}">Songs</a></li>
+                <li><a th:href="@{'/artists'}">Artists</a></li>
+                <li class="active"><a th:href="@{'/publisher'}">Publishers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 20px">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h1 class="panel-title">All publishers</h1>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="thead-inverse">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Name</th>
+                                        <th>NIP</th>
+                                        <th>Address</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="pub : ${publisher}">
+                                        <td th:text="${pub.id}">123</td>
+                                        <td th:text="${pub.name}">A name</td>
+                                        <td th:text="${pub.nip}">nip</td>
+                                        <td th:text="${pub.address}">address</td>
+                                        <td>
+                                            <a href="#" th:href="@{'/publisher/'+ ${pub.id}+'/show'}" class="btn btn-info btn-sm">Show</a>
+                                            <a href="#" th:href="@{'/publisher/'+ ${pub.id}+'/edit'}" class="btn btn-warning btn-sm">Edit</a>
+                                            <a href="#" th:href="@{'/publisher/'+ ${pub.id}+'/delete'}" class="btn btn-danger btn-sm">Delete</a>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <a href="#" th:href="@{'/publisher/new'}" class="btn btn-primary">New Publisher</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

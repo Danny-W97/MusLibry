@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Add Track</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <style>
+        .panel-purple { border-color: #7b2d8b; }
+        .panel-purple > .panel-heading { background-color: #7b2d8b; border-color: #7b2d8b; color: white; }
+    </style>
+</head>
+<body>
+<nav class="navbar navbar-default">
+    <div class="container-fluid">
+        <div class="navbar-header">
+            <a class="navbar-brand" href="#">Muslibry</a>
+        </div>
+        <ul class="nav navbar-nav">
+            <li><a th:href="@{'/songs'}">Songs</a></li>
+            <li class="active"><a th:href="@{'/artists'}">Artists</a></li>
+            <li><a th:href="@{'/publisher'}">Publishers</a></li>
+        </ul>
+    </div>
+</nav>
+
+<div class="container-fluid" style="margin-top: 20px">
+    <div class="row">
+        <div class="col-md-6 col-md-offset-3">
+            <form th:object="${track}" th:action="@{'/artists/' + ${artist.id} + '/tracks'}" method="post">
+                <div class="panel panel-purple">
+                    <div class="panel-heading">
+                        <h1 class="panel-title">
+                            Add Track to
+                            <strong th:text="${artist.nick != null and !artist.nick.isEmpty()} ? ${artist.nick} : (${artist.firstName} + ' ' + ${artist.lastName})">Artist Name</strong>
+                        </h1>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row" th:if="${hasSongs}">
+                            <div class="col-md-12 form-group">
+                                <label for="songId">Track:</label>
+                                <select id="songId" class="form-control" th:field="*{songId}" required>
+                                    <option value="">-- Select Track --</option>
+                                    <option th:each="song : ${songs}"
+                                            th:value="${song.id}"
+                                            th:text="${song.title + ' (' + song.releaseYear + ')'}">Track title</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="row" th:if="${!hasSongs}">
+                            <div class="col-md-12">
+                                <div class="alert alert-warning" style="margin-bottom: 0;">
+                                    No tracks available yet.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary" th:disabled="${!hasSongs}">Save</button>
+                <a href="#" th:href="@{'/artists'}" class="btn btn-default">Back to list</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

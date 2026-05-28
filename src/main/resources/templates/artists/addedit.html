@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <title>Artist add or edit</title>
+</head>
+<body>
+<div class="container-fluid" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-4 col-md-offset-3">
+            <form th:object="${artist}" th:action="@{/artists}" method="post"> <!-- Fix singular, action, and syntax -->
+                 <input type="hidden" th:field="*{id}">
+                   <div class="panel-group">
+                       <div class="panel panel-primary">
+                           <div class="panel-heading">
+                               <h1 class="panel-title">
+                                   <span th:text="*{id} != null ? 'Edit' : 'New Artist'">Artist Information</span> <!-- Fix ternary with quotes, use != null -->
+                            </h1>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-6 form-group"> <!-- Fix typo: form-group -->
+                                    <label>First name:
+                                        <input type="text" class="form-control" th:field="*{firstName}"> <!-- Fix typo: form-control -->
+                                    </label>
+                                </div>
+                                <div class="col-md-6 form-group">
+                                    <label>Last name:
+                                        <input type="text" class="form-control" th:field="*{lastName}">
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-6 form-group">
+                                    <label>Nick:
+                                        <input type="text" class="form-control" th:field="*{nick}">
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <a href="#" th:href="@{'/artists'}" class="btn btn-default">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

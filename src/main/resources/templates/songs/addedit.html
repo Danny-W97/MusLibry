@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <title>Song</title>
+</head>
+<body>
+<div class="container-fluid" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-4 col-md-offset-3">
+            <form th:object="${song}" th:action="@{/songs}" method="post">
+                <input type="hidden" th:field="*{id}">
+                <div class="panel-group">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <h1 class="panel-title">
+                                <span th:text="*{id} != null ? 'Edit Song' : 'New Song'">Song Information</span>
+                            </h1>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-12 form-group">
+                                    <label>Title:</label>
+                                    <input type="text" class="form-control" th:field="*{title}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 form-group">
+                                    <label>Genre:</label>
+                                    <input type="text" class="form-control" th:field="*{genre}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 form-group">
+                                    <label>ISMN:</label>
+                                    <input type="text" class="form-control" th:field="*{ismn}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 form-group">
+                                    <label>Release Year:</label>
+                                    <input type="text" class="form-control" th:field="*{releaseYear}">
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 form-group">
+                                    <label>Publisher:</label>
+                                    <select class="form-control" th:field="*{publisherId}">
+                                        <option value="">-- Select Publisher --</option>
+                                        <option th:each="pub : ${publishers}"
+                                                th:value="${pub.id}"
+                                                th:text="${pub.name}">Publisher Name</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Submit</button>
+                <a href="#" th:href="@{'/songs'}" class="btn btn-default">Cancel</a>
+            </form>
+        </div>
+    </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <!-- Latest compiled and minified CSS -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <!-- Optional theme -->
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <!-- Latest compiled and minified JavaScript -->
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+
+    <title th:text ="${artist.firstName + artist.lastName}">The Artist Details</title>
+</head>
+<body>
+<div class="container-fluid" style="margin-top: 20px;">
+    <div class="row">
+        <div class="col-md-3 col-md-offset-4">
+                <div class="panel-group">
+                    <div class="panel panel-primary">
+                        <div class="panel-heading">
+                            <h1 class="panel-title" th:text="${artist.firstName + ' '+ artist.lastName}">Artist name (name here!)</h1>
+                        </div>
+                        <div class="panel-body">
+                            <div class="row">
+                                <div class="col-md-2"> <!-- Fix typo: form-group -->
+                                   <h5><b>Name:</b></h5>
+                                </div>
+                            <div class="col-md-5">
+                                <h5 th:text="${artist.firstName + ' '+ artist.lastName}"> Adam Smith</h5>
+                            </div>
+                                </div>
+                            <div class="row">
+                                <div class="col-md-2"> <!-- Fix typo: form-group -->
+                                    <h5><b>Nick:</b></h5>
+                                </div>
+                                <div class="col-md-5">
+                                    <h5 th:text="${artist.nick}">smith</h5>
+                                </div>
+                            </div>
+                            <div class="row" style="margin-top: 20px;">
+                                <div class="col-md-3">
+                                    <a href="#" th:href="@{'/artists/' + ${artist.id} + '/edit'}" class="btn btn-info">Edit</a>
+                                </div>
+                                <div class="col-md-3">
+                                    <a href="#" th:href="@{'/artists'}" class="btn btn-default">Back to List</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+    </div>
+</div>
+</body>
+</html>

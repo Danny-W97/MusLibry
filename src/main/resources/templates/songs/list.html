@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Your songs</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+    <!-- Nawigacja -->
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Muslibry</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li class="active"><a th:href="@{'/songs'}">Songs</a></li>
+                <li><a th:href="@{'/artists'}">Artists</a></li>
+                <li><a th:href="@{'/publisher'}">Publishers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 20px">
+        <div class="row">
+            <div class="col-md-6 col-md-offset-3">
+                <div class="panel panel-primary">
+                    <div class="panel-heading">
+                        <h1 class="panel-title">Your songs</h1>
+                    </div>
+                    <div class="panel-body">
+                        <div class="row" style="margin-bottom: 15px;">
+                            <div class="col-md-12">
+                                <form class="form-inline" th:action="@{/songs/filter}" method="get">
+                                    <div class="form-group">
+                                        <label for="genre" style="margin-right: 5px;">Filter by Genre:</label>
+                                        <select class="form-control" id="genre" name="genre" style="margin-right: 5px;">
+                                            <option value="">-- Select Genre --</option>
+                                            <option th:each="g : ${genres}"
+                                                    th:value="${g}"
+                                                    th:text="${g}">Genre</option>
+                                        </select>
+                                    </div>
+                                    <button type="submit" class="btn btn-default">Filter</button>
+                                </form>
+                            </div>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover ">
+                                <thead class="thead-inverse">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Genre</th>
+                                        <th>Publisher</th>
+                                        <th>Year</th>
+                                        <th>View</th>
+                                        <th>Edit</th>
+                                        <th>Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="song : ${songs}">
+                                        <td th:text="${song.id}">123</td>
+                                        <td th:text="${song.title}">Title</td>
+                                        <td th:text="${song.genre}">Genre</td>
+                                        <td th:text="${song.publisher?.name}">Publisher</td>
+                                        <td th:text="${song.releaseYear}">2023</td>
+                                        <td><a href="#" th:href="@{'/songs/' + ${song.id} + '/show'}" class="btn btn-info btn-sm">View</a></td>
+                                        <td><a href="#" th:href="@{'/songs/' + ${song.id} + '/edit'}" class="btn btn-warning btn-sm">Edit</a></td>
+                                        <td><a href="#" th:href="@{'/songs/' + ${song.id} + '/delete'}" class="btn btn-danger btn-sm">Delete</a></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-3">
+                                <a href="#" th:href="@{'/songs/new'}" class="btn btn-primary">New Song</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

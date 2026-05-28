@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Tracks - ' + ${artist.firstName} + ' ' + ${artist.lastName}">Artist Tracks</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+    <style>
+        .panel-purple { border-color: #7b2d8b; }
+        .panel-purple > .panel-heading { background-color: #7b2d8b; border-color: #7b2d8b; color: white; }
+    </style>
+</head>
+
+<body>
+    <!-- Nawigacja -->
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Muslibry</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li><a th:href="@{'/songs'}">Songs</a></li>
+                <li class="active"><a th:href="@{'/artists'}">Artists</a></li>
+                <li><a th:href="@{'/publisher'}">Publishers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 20px">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="panel panel-purple">
+                    <div class="panel-heading">
+                        <h1 class="panel-title">
+                            Tracks by:
+                            <strong th:text="${artist.nick != null and !artist.nick.isEmpty()} ? ${artist.nick} : (${artist.firstName} + ' ' + ${artist.lastName})">Artist Name</strong>
+                        </h1>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="thead-inverse">
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Title</th>
+                                        <th>Year</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="song, iterStat : ${songs}">
+                                        <td th:text="${iterStat.count}">1</td>
+                                        <td th:text="${song.title}">Title</td>
+                                        <td th:text="${song.releaseYear}">2023</td>
+                                    </tr>
+                                    <tr th:if="${#sets.isEmpty(songs)}">
+                                        <td colspan="3" class="text-center text-muted">
+                                            No tracks found for this artist.
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row" style="margin-top: 10px;">
+                            <div class="col-md-3">
+                                <a href="#" th:href="@{'/artists'}" class="btn btn-default">Back to list</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

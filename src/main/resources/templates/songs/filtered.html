@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+    <meta charset="UTF-8">
+    <title th:text="'Songs - Genre: ' + ${selectedGenre}">Filtered Songs</title>
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/css/bootstrap-theme.min.css">
+    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.0/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+    <!-- Nawigacja -->
+    <nav class="navbar navbar-default">
+        <div class="container-fluid">
+            <div class="navbar-header">
+                <a class="navbar-brand" href="#">Muslibry</a>
+            </div>
+            <ul class="nav navbar-nav">
+                <li class="active"><a th:href="@{'/songs'}">Songs</a></li>
+                <li><a th:href="@{'/artists'}">Artists</a></li>
+                <li><a th:href="@{'/publisher'}">Publishers</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container-fluid" style="margin-top: 20px">
+        <div class="row">
+            <div class="col-md-8 col-md-offset-2">
+                <div class="panel panel-info">
+                    <div class="panel-heading">
+                        <h1 class="panel-title">
+                            Songs filtered by genre: <strong th:text="${selectedGenre}">Genre</strong>
+                        </h1>
+                    </div>
+                    <div class="panel-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover">
+                                <thead class="thead-inverse">
+                                    <tr>
+                                        <th>ID</th>
+                                        <th>Title</th>
+                                        <th>Genre</th>
+                                        <th>Publisher</th>
+                                        <th>Year</th>
+                                        <th>View</th>
+                                        <th>Edit</th>
+                                        <th>Delete</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr th:each="song : ${songs}">
+                                        <td th:text="${song.id}">123</td>
+                                        <td th:text="${song.title}">Title</td>
+                                        <td th:text="${song.genre}">Genre</td>
+                                        <td th:text="${song.publisher?.name}">Publisher</td>
+                                        <td th:text="${song.releaseYear}">2023</td>
+                                        <td><a href="#" th:href="@{'/songs/' + ${song.id} + '/show'}" class="btn btn-info btn-sm">View</a></td>
+                                        <td><a href="#" th:href="@{'/songs/' + ${song.id} + '/edit'}" class="btn btn-warning btn-sm">Edit</a></td>
+                                        <td><a href="#" th:href="@{'/songs/' + ${song.id} + '/delete'}" class="btn btn-danger btn-sm">Delete</a></td>
+                                    </tr>
+                                    <tr th:if="${#lists.isEmpty(songs)}">
+                                        <td colspan="8" class="text-center text-muted">No songs found for genre: <em th:text="${selectedGenre}"></em></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="row" style="margin-top: 10px;">
+                            <div class="col-md-3">
+                                <a href="#" th:href="@{'/songs'}" class="btn btn-default">Back to list</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
